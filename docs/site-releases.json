@@ -1,0 +1,28 @@
+[
+  {
+    "tag_name": "v0.6.0",
+    "name": "aureon.defender 0.6.0",
+    "body": "aureon.defender 0.6.0 for Windows: the Nocturne dashboard and installer, the always-on engine fixes and the audit fixes.\n\nThese downloads are served from this website while GitHub Actions can't run on the project's account. They were built from shep95/aureon.defender main (app from commit 91876be, installer window from 9accbe0) with the same steps as windows/build.ps1 and windows/setup/build.ps1: Windows Python 3.12.10, PyInstaller 6.22.3, and an installer for .NET Framework 4. Before publishing, the installer's payload check passed and the packaged program started. Check your download against SHA256SUMS.txt.\n\nAndroid stays on 0.4.6: a new APK needs the existing signing key, which only GitHub's build can use. The Windows publisher is unsigned, as in earlier releases.",
+    "published_at": "2026-12-24T23:20:30Z",
+    "html_url": "/downloads/v0.6.0/",
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "aureon-defender-windows-x64-setup-0.6.0.exe",
+        "size": 23538176,
+        "browser_download_url": "/downloads/v0.6.0/aureon-defender-windows-x64-setup-0.6.0.exe"
+      },
+      {
+        "name": "aureon-defender-windows-x64-0.6.0.zip",
+        "size": 23365948,
+        "browser_download_url": "/downloads/v0.6.0/aureon-defender-windows-x64-0.6.0.zip"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 214,
+        "browser_download_url": "/downloads/v0.6.0/SHA256SUMS.txt"
+      }
+    ]
+  }
+]
