@@ -52,20 +52,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{
 .feature-number{font-family:var(--mono);color:var(--amber);font-size:12px;letter-spacing:0}
 
 /* header: one glass bar that floats over the pond */
-.site-header{position:sticky;top:12px;z-index:6;width:min(1320px,calc(100% - 24px));margin:0 auto;min-height:68px;padding:12px 14px 12px 24px}
-/* the page starts at the very top (no strip above the pond), and anything scrolling up fades out behind the
-   bar instead of showing in the gap above it or through its inward corners */
-body{padding-top:12px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:116px;z-index:5;pointer-events:none;
-  background:linear-gradient(180deg,#0B0A09 0,rgba(11,10,9,.97) 82px,rgba(11,10,9,0) 116px)}
-.site-header .header-download{gap:8px}
+/* header: one plain bar across the top, flush with the window, its contents lined up with the page's own
+   left and right edges (.wrap). Content scrolls under the frosted glass; nothing floats or shows around it. */
+.site-header{position:sticky;top:0;z-index:6;width:100%;margin:0;min-height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;
+  padding:12px max(56px,calc((100% - 1280px)/2));background:rgba(11,10,9,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  -webkit-mask:none!important;mask:none!important}
+.site-header .brand{justify-self:start}
+.site-header nav{justify-self:center;align-items:center}
+.site-header .header-download{justify-self:end;gap:8px}
 .site-header .brand{font-family:var(--serif);font-size:20px;letter-spacing:0;color:var(--head)}
 .site-header .brand-light{color:var(--faint)}
 .site-header .brand img{border-radius:9px}
 .site-header nav{background:none;border:0;padding:0;gap:28px}
 .site-header nav a{font-size:15px;color:var(--muted);transition:color .4s}
 .site-header nav small{display:none}
-.nav-support{background:rgba(217,149,69,.14);color:var(--amber);border:0;min-height:40px;padding:0 14px}
+.nav-support{background:none!important;color:var(--amber);border:0;min-height:40px;padding:0;font-size:15px;-webkit-mask:none!important;mask:none!important}
+.nav-support:hover{color:#F3D3A6}
 .site-header .header-download,.header-download{background:var(--ivory);color:var(--ink);border:0;font-size:15px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;padding:0 20px}
 .header-download:hover{background:#F0DFCB;color:var(--ink)}
 
@@ -162,17 +164,19 @@ textarea,pre,.release-card pre{scrollbar-color:rgba(227,205,180,.3) transparent}
 @media(max-width:760px){
   body{background:linear-gradient(180deg,rgba(11,10,9,.62) 0,rgba(11,10,9,.72) 360px,#0B0A09 640px,#0B0A09 calc(100% - 640px),rgba(11,10,9,.5) 100%),
     url(media/pond.jpg) 62% -30px/auto 640px no-repeat,url(media/pond.jpg) 50% 100%/auto 640px no-repeat,#0B0A09}
-  body{padding-top:8px}
-  body::before{height:150px;background:linear-gradient(180deg,#0B0A09 0,rgba(11,10,9,.97) 114px,rgba(11,10,9,0) 150px)}
-  .site-header{top:8px;width:calc(100% - 16px);margin-top:0;padding:10px 10px 6px 16px;row-gap:2px}
+  .site-header{display:flex;flex-wrap:nowrap;justify-content:space-between;min-height:64px;padding:10px 24px;gap:12px}
+  .site-header nav{display:none}
   .site-header .brand{font-size:18px}
   .site-header .brand img{width:32px;height:32px}
   .site-header .header-download{font-size:14px;min-height:42px;padding:0 16px}
-  .site-header nav{gap:4px 18px;justify-content:space-between;padding:0 4px 0 2px}
-  .site-header nav a{font-size:14px;min-height:44px;display:inline-flex;align-items:center}
-  .nav-support{min-height:36px;font-size:13px;padding:0 12px}
   .hero{min-height:0;padding-block:40px 56px}
   .principles p{font-size:18px}
   .auto-grid article,.feature-grid article,.edition-grid article{padding:22px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(max-width:900px) and (min-width:761px){.site-header{padding-inline:32px}.site-header nav{gap:22px}}
+@media(max-width:360px){.site-header{padding-inline:16px}}
+
+:root{scroll-padding-top:96px}
+@media(max-width:760px){:root{scroll-padding-top:80px}}
