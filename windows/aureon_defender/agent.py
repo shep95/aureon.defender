@@ -1135,12 +1135,65 @@ def dashboard_url(info=None):
     return f"http://127.0.0.1:{info['port']}/?t={info['token']}"
 
 
+# Nocturne frame colours as Windows COLORREFs (0x00BBGGRR): ink title bar and border, ivory title text.
+FRAME_INK, FRAME_TEXT = 0x00090A0B, 0x00DDEAF4
+DASHBOARD_TITLE = "aureon.defender"
+
+
+def tint_frame(hwnd, dwm=None):
+    """Ask Windows to draw a window's title bar in Nocturne ink: dark mode (Windows 10 20H1+), then the caption,
+    border and title-text colours (Windows 11 22000+). Older systems refuse the attributes they don't know."""
+    if dwm is None:
+        dwm = ctypes.windll.dwmapi
+    done = 0
+    for attribute, value in ((20, 1), (35, FRAME_INK), (34, FRAME_INK), (36, FRAME_TEXT)):
+        v = ctypes.c_int(value)
+        done += dwm.DwmSetWindowAttribute(ctypes.c_void_p(hwnd), attribute, ctypes.byref(v), ctypes.sizeof(v)) == 0
+    return done
+
+
+def dashboard_windows():
+    """Top-level Edge/Chromium windows showing the dashboard (its page title is the app's name)."""
+    user32, found = ctypes.windll.user32, []
+    proc = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+
+    def visit(hwnd, _):
+        cls = ctypes.create_unicode_buffer(64)
+        user32.GetClassNameW(ctypes.c_void_p(hwnd), cls, 64)
+        if cls.value != "Chrome_WidgetWin_1" or not user32.IsWindowVisible(ctypes.c_void_p(hwnd)):
+            return True
+        # InternalGetWindowText reads the stored title without sending WM_GETTEXT, so a busy or hung window can't block this
+        title = ctypes.create_unicode_buffer(256)
+        user32.InternalGetWindowText(ctypes.c_void_p(hwnd), title, 256)
+        if title.value.startswith(DASHBOARD_TITLE):
+            found.append(hwnd)
+        return True
+    user32.EnumWindows(proc(visit), None)
+    return found
+
+
+def tint_dashboard(seconds=30, every=0.5):
+    """Edge's app window ignores the page's theme colour and takes the Windows accent colour for its title bar, so tint
+    the window from outside once it appears. Repeats for a while: the window can take seconds to open and Edge may
+    repaint its frame when the page loads."""
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        try:
+            for hwnd in dashboard_windows():
+                tint_frame(hwnd)
+        except Exception:
+            return
+        time.sleep(every)
+
+
 def open_dashboard(info=None):
     url = dashboard_url(info)
     edge = [Path(os.environ.get(v, "")) / "Microsoft/Edge/Application/msedge.exe" for v in ("PROGRAMFILES(X86)", "PROGRAMFILES")]
     edge = next((e for e in edge if e.exists()), None)
     if edge:
         subprocess.Popen([str(edge), f"--app={url}", "--window-size=1240,820"])
+        if os.name == "nt":
+            threading.Thread(target=tint_dashboard, daemon=True, name="dashboard-frame").start()
     else:
         os.startfile(url)
 

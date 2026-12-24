@@ -502,3 +502,31 @@ def tearDownModule():
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DashboardFrame(unittest.TestCase):
+    def test_title_bar_uses_nocturne_ink_and_ivory(self):
+        import ctypes
+        from aureon_defender import agent
+        calls = []
+
+        class Dwm:
+            def DwmSetWindowAttribute(self, hwnd, attribute, value, size):
+                calls.append((hwnd.value, attribute, ctypes.cast(value, ctypes.POINTER(ctypes.c_int)).contents.value, size))
+                return 0
+        self.assertEqual(agent.tint_frame(42, Dwm()), 4)
+        got = {a: v for _, a, v, _ in calls}
+        self.assertEqual(got[20], 1)                                  # dark title bar
+        bgr = lambda h: int(h[4:6] + h[2:4] + h[0:2], 16)           # "#RRGGBB" -> COLORREF 0x00BBGGRR
+        self.assertEqual(got[35], bgr("0B0A09"))                     # caption: Nocturne ink
+        self.assertEqual(got[34], bgr("0B0A09"))                     # border
+        self.assertEqual(got[36], bgr("F4EADD"))                     # title text: ivory
+        self.assertTrue(all(h == 42 and s == 4 for h, _, _, s in calls))
+
+    def test_old_windows_refusing_attributes_is_harmless(self):
+        from aureon_defender import agent
+
+        class Dwm:
+            def DwmSetWindowAttribute(self, *a):
+                return -2147024809                                    # E_INVALIDARG on Windows 10
+        self.assertEqual(agent.tint_frame(1, Dwm()), 0)
