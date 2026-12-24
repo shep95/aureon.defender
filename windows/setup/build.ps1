@@ -11,6 +11,6 @@ $sourcePath=Join-Path $stage 'Setup.cs';[IO.File]::WriteAllText($sourcePath,$sou
 $outputPath=[IO.Path]::GetFullPath($OutputFile)
 New-Item -ItemType Directory -Force (Split-Path $outputPath) | Out-Null
 $icon=Join-Path $PSScriptRoot '../assets/aureon.ico'
-& $compiler /nologo /target:winexe /platform:x64 /optimize+ "/win32manifest:$PSScriptRoot/setup.manifest" "/win32icon:$icon" "/resource:${payloadPath},Payload" /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/out:$outputPath" $sourcePath
+& $compiler /nologo /target:winexe /platform:x64 /optimize+ "/win32manifest:$PSScriptRoot/setup.manifest" "/win32icon:$icon" "/resource:${payloadPath},Payload" "/resource:$(Join-Path $PSScriptRoot '../aureon_defender/assets/nocturne.jpg'),Pond" /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/out:$outputPath" $sourcePath
 if($LASTEXITCODE){throw 'Setup compilation failed.'}
 Get-FileHash -LiteralPath $outputPath -Algorithm SHA256
