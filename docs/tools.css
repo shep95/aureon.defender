@@ -91,3 +91,9 @@ pre{border:0;background:rgba(11,10,9,.45);font-size:13px}
 input[type=file]::file-selector-button{border:0;background:rgba(255,244,230,.1);color:#F4EADD}
 .orbit,.orbit::before{border-color:rgba(255,244,230,.12)}
 .orbit .core{background:radial-gradient(circle,rgba(227,205,180,.16),rgba(11,10,9,.6) 70%)}
+html{scrollbar-color:rgba(227,205,180,.3) #0B0A09;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:#0B0A09}
+::-webkit-scrollbar-thumb{background:rgba(227,205,180,.28);border:3px solid #0B0A09;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:rgba(227,205,180,.45)}
+nav::-webkit-scrollbar{display:none}
+pre,textarea{scrollbar-color:rgba(227,205,180,.3) transparent}

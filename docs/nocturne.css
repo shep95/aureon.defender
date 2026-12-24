@@ -52,7 +52,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{
 .feature-number{font-family:var(--mono);color:var(--amber);font-size:12px;letter-spacing:0}
 
 /* header: one glass bar that floats over the pond */
-.site-header{position:sticky;top:12px;z-index:6;width:min(1320px,calc(100% - 24px));margin:12px auto 0;min-height:68px;padding:12px 14px 12px 24px}
+.site-header{position:sticky;top:12px;z-index:6;width:min(1320px,calc(100% - 24px));margin:0 auto;min-height:68px;padding:12px 14px 12px 24px}
+/* the page starts at the very top (no strip above the pond), and anything scrolling up fades out behind the
+   bar instead of showing in the gap above it or through its inward corners */
+body{padding-top:12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:116px;z-index:5;pointer-events:none;
+  background:linear-gradient(180deg,#0B0A09 0,rgba(11,10,9,.97) 82px,rgba(11,10,9,0) 116px)}
+.site-header .header-download{gap:8px}
 .site-header .brand{font-family:var(--serif);font-size:20px;letter-spacing:0;color:var(--head)}
 .site-header .brand-light{color:var(--faint)}
 .site-header .brand img{border-radius:9px}
@@ -146,16 +152,25 @@ option{background:#16120E;color:var(--head)}
 #support-dialog label{font:12px var(--mono);color:var(--amber)}
 .support-address-display{background:rgba(11,10,9,.4);border:0;color:var(--head);font-family:var(--mono)}
 
-::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(255,244,230,.14);border-radius:8px}
-::-webkit-scrollbar-thumb:hover{background:rgba(255,244,230,.24)}
+/* scrollbars in the same warm tones: Firefox and current Chrome/Edge read scrollbar-color, older WebKit the pseudo-elements */
+html{scrollbar-color:rgba(227,205,180,.3) #0B0A09;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:#0B0A09}
+::-webkit-scrollbar-thumb{background:rgba(227,205,180,.28);border:3px solid #0B0A09;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:rgba(227,205,180,.45)}
+textarea,pre,.release-card pre{scrollbar-color:rgba(227,205,180,.3) transparent}
 
 @media(max-width:760px){
   body{background:linear-gradient(180deg,rgba(11,10,9,.62) 0,rgba(11,10,9,.72) 360px,#0B0A09 640px,#0B0A09 calc(100% - 640px),rgba(11,10,9,.5) 100%),
     url(media/pond.jpg) 62% -30px/auto 640px no-repeat,url(media/pond.jpg) 50% 100%/auto 640px no-repeat,#0B0A09}
-  .site-header{top:8px;width:calc(100% - 16px);margin-top:8px;padding:10px 10px 10px 16px}
-  .site-header nav{gap:16px}
+  body{padding-top:8px}
+  body::before{height:150px;background:linear-gradient(180deg,#0B0A09 0,rgba(11,10,9,.97) 114px,rgba(11,10,9,0) 150px)}
+  .site-header{top:8px;width:calc(100% - 16px);margin-top:0;padding:10px 10px 6px 16px;row-gap:2px}
+  .site-header .brand{font-size:18px}
+  .site-header .brand img{width:32px;height:32px}
+  .site-header .header-download{font-size:14px;min-height:42px;padding:0 16px}
+  .site-header nav{gap:4px 18px;justify-content:space-between;padding:0 4px 0 2px}
   .site-header nav a{font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+  .nav-support{min-height:36px;font-size:13px;padding:0 12px}
   .hero{min-height:0;padding-block:40px 56px}
   .principles p{font-size:18px}
   .auto-grid article,.feature-grid article,.edition-grid article{padding:22px}
