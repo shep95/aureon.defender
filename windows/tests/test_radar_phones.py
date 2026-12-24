@@ -164,7 +164,11 @@ class PhoneLinkAndResilience(unittest.TestCase):
                         readonly=True, elevate=lambda a: False)
         for path in ("/api/settings", "/api/studio/preset", "/api/quarantine/delete", "/api/phone-link", "/api/widget"):
             self.assertEqual(api.post(path, {})[0], 403, path)
-        self.assertEqual(api.post("/api/scan", {"path": str(d / "none")})[0], 400)    # allowed endpoint, validated
+        # allowed endpoint, validated: the phone link always scans this PC's Downloads, never a named path. Pin the home
+        # folder so the result doesn't depend on whether the machine running the tests has a Downloads folder.
+        from unittest import mock
+        with mock.patch.object(agent.Path, "home", return_value=d):
+            self.assertEqual(api.post("/api/scan", {"path": str(d / "none")})[0], 400)
 
     def test_lan_server_requires_its_own_token(self):
         import urllib.request
