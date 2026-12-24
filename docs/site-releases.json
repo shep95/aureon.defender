@@ -2,7 +2,7 @@
   {
     "tag_name": "v0.6.0",
     "name": "aureon.defender 0.6.0",
-    "body": "aureon.defender 0.6.0 for Windows: the Nocturne dashboard and installer, the always-on engine fixes and the audit fixes.\n\nThese downloads are served from this website while GitHub Actions can't run on the project's account. They were built from shep95/aureon.defender main (app from commit 91876be, installer window from 9accbe0) with the same steps as windows/build.ps1 and windows/setup/build.ps1: Windows Python 3.12.10, PyInstaller 6.22.3, and an installer compiled against the .NET Framework 4.5 reference libraries, so it runs on any Windows PC with .NET Framework 4.5 or later. The first 0.6.0 installer posted here stopped with \"Method not found: System.String.TrimEnd(Char)\"; this one replaces it. Before publishing, the installer's payload check passed and the packaged program started. Check your download against SHA256SUMS.txt.\n\nAndroid stays on 0.4.6: a new APK needs the existing signing key, which only GitHub's build can use. The Windows publisher is unsigned, as in earlier releases.",
+    "body": "aureon.defender 0.6.0 for Windows: the Nocturne dashboard and installer, the always-on engine fixes and the audit fixes.\n\nThese downloads are served from this website while GitHub Actions can't run on the project's account. They were built from shep95/aureon.defender main (app from commit 91876be, installer window from 9accbe0) with the same steps as windows/build.ps1 and windows/setup/build.ps1: Windows Python 3.12.10, PyInstaller 6.22.3, and an installer compiled against the .NET Framework 4.5 reference libraries, so it runs on any Windows PC with .NET Framework 4.5 or later. Earlier 0.6.0 files posted here failed on Windows (the installer stopped with \"Method not found: System.String.TrimEnd(Char)\", then the app stopped with \"No module named 'tkinter'\"); these replace them and include Tcl/Tk 8.6.15 for the desktop widget. Before publishing, the installer's payload check passed and the packaged program started. Check your download against SHA256SUMS.txt.\n\nAndroid stays on 0.4.6: a new APK needs the existing signing key, which only GitHub's build can use. The Windows publisher is unsigned, as in earlier releases.",
     "published_at": "2026-12-24T23:20:30Z",
     "html_url": "/downloads/v0.6.0/",
     "draft": false,
@@ -10,12 +10,12 @@
     "assets": [
       {
         "name": "aureon-defender-windows-x64-setup-0.6.0.exe",
-        "size": 23538688,
+        "size": 26589696,
         "browser_download_url": "/downloads/v0.6.0/aureon-defender-windows-x64-setup-0.6.0.exe"
       },
       {
         "name": "aureon-defender-windows-x64-0.6.0.zip",
-        "size": 23365948,
+        "size": 26417348,
         "browser_download_url": "/downloads/v0.6.0/aureon-defender-windows-x64-0.6.0.zip"
       },
       {
