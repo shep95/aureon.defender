@@ -27,7 +27,7 @@
   function renderRecommendation() {
     const os = selected === 'auto' ? platform() : selected, a = assetFor(os), web = os === 'ios' || os === 'other';
     const title = os === 'windows' ? 'aureon.defender for Windows' : os === 'android' ? 'aureon.defender for Android' : web ? 'aureon.defender web edition' : 'Portable source preview';
-    const description = {windows:'The full Signal dashboard and Windows host tools. Setup for Windows 10/11 x64; no manual ZIP extraction.',android:'Native local monitoring and selected-file checks. For Android 12 and later.',ios:'Local file/hash checks and report reading in Safari. Add it to your Home Screen.',macos:'A limited Python companion for supported Macs. No native Mac download is available yet.',linux:'A limited Python companion for supported Linux and Raspberry Pi systems. Requires Python 3.12.',other:'Open the browser-local file/hash and report tools. No installation needed.'}[os];
+    const description = {windows:'The full dashboard and Windows host tools. Setup for Windows 10/11 x64; no manual ZIP extraction.',android:'Native local monitoring and selected-file checks. For Android 12 and later.',ios:'Local file/hash checks and report reading in Safari. Add it to your Home Screen.',macos:'A limited Python companion for supported Macs. No native Mac download is available yet.',linux:'A limited Python companion for supported Linux and Raspberry Pi systems. Requires Python 3.12.',other:'Open the browser-local file/hash and report tools. No installation needed.'}[os];
     const label = web ? 'Open web tools' : a ? os === 'windows' ? 'Download for Windows' : os === 'android' ? 'Download Android APK' : 'Download source preview' : 'View available downloads';
     const href = web ? 'tools.html' : 'api/download?platform='+(['windows','android'].includes(os)?os:'source');
     document.querySelectorAll('.recommend').forEach(el => { el.href=href;if(!web)el.setAttribute('download','');else el.removeAttribute('download');el.textContent=label+' '+(web?'↗':'↓'); });
@@ -46,7 +46,7 @@
     $('#release-name').textContent=latest.name || latest.tag_name;
     const date=new Date(latest.published_at); $('#release-date').textContent=latest.tag_name+(isNaN(date)?'':' · Published '+date.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}));
     $('#release-badge').textContent=isNew?'NEW SINCE YOUR LAST VISIT':'LATEST PUBLISHED RELEASE';
-    $('.new-dot').hidden=!isNew; $('#release-link').href='#release-notes';if($('#footer-release'))$('#footer-release').textContent='SIGNAL / '+latest.tag_name;
+    $('.new-dot').hidden=!isNew; $('#release-link').href='#release-notes';if($('#footer-release'))$('#footer-release').textContent='NOCTURNE / '+latest.tag_name;
     $('#release-notes').textContent=(latest.body || 'No release notes provided.').slice(0,30000);
     $('#release-status').textContent=source==='live'?'GitHub release feed · Checked '+new Date(checkedAt||Date.now()).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'Saved release snapshot · Live updates unavailable. Use the release link to verify the latest version.';
     safeStorage.set('aureon-release-seen',latest.tag_name); renderRecommendation();
