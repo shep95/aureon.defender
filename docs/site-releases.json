@@ -1,27 +1,27 @@
 [
   {
-    "tag_name": "v0.7.0",
-    "name": "aureon.defender 0.7.0",
-    "body": "aureon.defender 0.7.0 for Windows: the hardware organism. Nine organs built from the Aureon research books (Volume III and Project 74): boot chambers and firmware generations, a treaty for every USB port and role, an audit of what was plugged in while the PC slept, hardware pain ranked by persistence, silent currents and router changes on every adapter, a witness council, an ordered story with gaps marked, hardware weather, and the HADES lab that checks each organ against a naive baseline on synthetic cases. They are on Devices › Organism and run in the 24/7 engine. They only read: nothing is blocked, and a missing reading shows as fog.\n\nThese downloads are served from this website while GitHub Actions can't run on the project's account. They were built from shep95/aureon.defender (commit b3ea3f4) with the same steps as windows/build.ps1 and windows/setup/build.ps1: Windows Python 3.12.10 with Tcl/Tk 8.6.15, PyInstaller 6.22.3, and an installer compiled against the .NET Framework 4.5 reference libraries. Before publishing, the installer's payload check passed, the organ tests passed under Windows Python, and the packaged program ran its lab (6 of 6 organs accepted). Check your download against SHA256SUMS.txt.\n\nAndroid stays on 0.4.6: a new APK needs the existing signing key, which only GitHub's build can use. The Windows publisher is unsigned, as in earlier releases.",
-    "published_at": "2026-12-25T00:25:00Z",
-    "html_url": "/downloads/v0.7.0/",
+    "tag_name": "v0.7.1",
+    "name": "aureon.defender 0.7.1",
+    "body": "aureon.defender 0.7.1 for Windows: the dashboard title bar stays dark however Aureon is opened. In 0.7.0 the Start-menu and desktop shortcuts opened the dashboard from a short-lived process that exited before it could paint the title bar, so Windows drew it in the accent blue. The always-running agent now paints every dashboard window dark when it appears and again whenever Edge redraws its frame.\n\nAlso in this release (from 0.7.0), the hardware organism: Nine organs built from the Aureon research books (Volume III and Project 74): boot chambers and firmware generations, a treaty for every USB port and role, an audit of what was plugged in while the PC slept, hardware pain ranked by persistence, silent currents and router changes on every adapter, a witness council, an ordered story with gaps marked, hardware weather, and the HADES lab that checks each organ against a naive baseline on synthetic cases. They are on Devices › Organism and run in the 24/7 engine. They only read: nothing is blocked, and a missing reading shows as fog.\n\nThese downloads are served from this website while GitHub Actions can't run on the project's account. They were built from shep95/aureon.defender (commit 23c1505) with the same steps as windows/build.ps1 and windows/setup/build.ps1: Windows Python 3.12.10 with Tcl/Tk 8.6.15, PyInstaller 6.22.3, and an installer compiled against the .NET Framework 4.5 reference libraries. Before publishing, the installer's payload check passed, the organ tests passed under Windows Python, and the packaged program ran its lab (6 of 6 organs accepted). Check your download against SHA256SUMS.txt.\n\nAndroid stays on 0.4.6: a new APK needs the existing signing key, which only GitHub's build can use. The Windows publisher is unsigned, as in earlier releases.",
+    "published_at": "2026-12-25T01:00:00Z",
+    "html_url": "/downloads/v0.7.1/",
     "draft": false,
     "prerelease": false,
     "assets": [
       {
-        "name": "aureon-defender-windows-x64-setup-0.7.0.exe",
-        "size": 26669056,
-        "browser_download_url": "/downloads/v0.7.0/aureon-defender-windows-x64-setup-0.7.0.exe"
+        "name": "aureon-defender-windows-x64-setup-0.7.1.exe",
+        "size": 26668544,
+        "browser_download_url": "/downloads/v0.7.1/aureon-defender-windows-x64-setup-0.7.1.exe"
       },
       {
-        "name": "aureon-defender-windows-x64-0.7.0.zip",
-        "size": 26496508,
-        "browser_download_url": "/downloads/v0.7.0/aureon-defender-windows-x64-0.7.0.zip"
+        "name": "aureon-defender-windows-x64-0.7.1.zip",
+        "size": 26496152,
+        "browser_download_url": "/downloads/v0.7.1/aureon-defender-windows-x64-0.7.1.zip"
       },
       {
         "name": "SHA256SUMS.txt",
         "size": 214,
-        "browser_download_url": "/downloads/v0.7.0/SHA256SUMS.txt"
+        "browser_download_url": "/downloads/v0.7.1/SHA256SUMS.txt"
       }
     ]
   }

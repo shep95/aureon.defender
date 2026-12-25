@@ -6,16 +6,16 @@ Signal interface, local security observations and direct downloads. **No app sto
 
 | Device | Direct distribution | Scope |
 |---|---|---|
-| Windows 10/11 x64 | [Windows Setup · 0.7.0](https://defender.asherin.com/downloads/v0.7.0/aureon-defender-windows-x64-setup-0.7.0.exe) | The Nocturne dashboard and installer, the hardware organism, autopilot engine, scans, media cleaning, network and capture guards, memory; unsigned publisher |
+| Windows 10/11 x64 | [Windows Setup · 0.7.1](https://defender.asherin.com/downloads/v0.7.1/aureon-defender-windows-x64-setup-0.7.1.exe) | The Nocturne dashboard and installer, the hardware organism, autopilot engine, scans, media cleaning, network and capture guards, memory; unsigned publisher |
 | Android 12+ | [Android APK · 0.4.6](https://github.com/shep95/aureon.defender/releases/download/v0.4.6/aureon-defender-android-0.4.6.apk) | 0.4.6 until the 0.5.1 APK is signed; build it with `scripts/windows/build-and-install-all.ps1` or add the signing secrets for automatic releases |
 | iPhone / iPad | [Installable web edition](https://defender.asherin.com/) | Safari → Share → Add to Home Screen; local file/hash and report tools only |
 | macOS Apple silicon / Intel | [Portable source preview](https://github.com/shep95/aureon.defender/releases/download/v0.4.3/aureon-defender-portable-source-0.4.3-preview.zip) | Source preview only; native builds blocked before execution by GitHub account billing lock |
 | Linux x64 / ARM64 | [Portable source preview](https://github.com/shep95/aureon.defender/releases/download/v0.4.3/aureon-defender-portable-source-0.4.3-preview.zip) | Source preview only; native builds blocked before execution by GitHub account billing lock |
 | Other laptops | [Source archive](https://github.com/shep95/aureon.defender/archive/refs/tags/v0.4.3.zip) | Python 3.12 portable companion where supported; no promise of every OS/device |
 
-[0.7.0 portable ZIP](https://defender.asherin.com/downloads/v0.7.0/aureon-defender-windows-x64-0.7.0.zip) · [0.7.0 SHA-256 checksums](https://defender.asherin.com/downloads/v0.7.0/SHA256SUMS.txt) · [0.5.1 release](https://github.com/iamaureon74/aureon.defender/releases/tag/v0.5.1) · [earlier releases](https://github.com/shep95/aureon.defender/releases)
+[0.7.1 portable ZIP](https://defender.asherin.com/downloads/v0.7.1/aureon-defender-windows-x64-0.7.1.zip) · [0.7.1 SHA-256 checksums](https://defender.asherin.com/downloads/v0.7.1/SHA256SUMS.txt) · [0.5.1 release](https://github.com/iamaureon74/aureon.defender/releases/tag/v0.5.1) · [earlier releases](https://github.com/shep95/aureon.defender/releases)
 
-The 0.7.0 Windows files are served from the website (`docs/downloads/v0.7.0/`) because GitHub Actions can't run on this account; they were built with the same steps as `windows/build.ps1` and `windows/setup/build.ps1`.
+The 0.7.1 Windows files are served from the website (`docs/downloads/v0.7.1/`) because GitHub Actions can't run on this account; they were built with the same steps as `windows/build.ps1` and `windows/setup/build.ps1`.
 
 Only assets actually attached to the release are downloadable builds. Mac/Linux packages are previews, not ports of the full Windows security engine. iOS web installation is **not** a native IPA or a 24/7 system antivirus.
 
