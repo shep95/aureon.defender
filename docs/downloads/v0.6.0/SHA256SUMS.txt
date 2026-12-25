@@ -1,2 +1,0 @@
-0087ccdefa7a5a84aff59deac4df60576ff9b4bc61fc05b71f030e21ba761e28  aureon-defender-windows-x64-0.6.0.zip
-837ff353b3fdd1c30f52bcd933c9973b6979b20049c79cf06e9d06c386165522  aureon-defender-windows-x64-setup-0.6.0.exe

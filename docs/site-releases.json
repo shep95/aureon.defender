@@ -1,27 +1,27 @@
 [
   {
-    "tag_name": "v0.6.0",
-    "name": "aureon.defender 0.6.0",
-    "body": "aureon.defender 0.6.0 for Windows: the Nocturne dashboard and installer, the always-on engine fixes and the audit fixes.\n\nThese downloads are served from this website while GitHub Actions can't run on the project's account. They were built from shep95/aureon.defender main (commit ad97c17) with the same steps as windows/build.ps1 and windows/setup/build.ps1: Windows Python 3.12.10, PyInstaller 6.22.3, and an installer compiled against the .NET Framework 4.5 reference libraries, so it runs on any Windows PC with .NET Framework 4.5 or later. Earlier 0.6.0 files posted here failed on Windows (the installer stopped with \"Method not found: System.String.TrimEnd(Char)\", then the app stopped with \"No module named 'tkinter'\"); these replace them and include Tcl/Tk 8.6.15 for the desktop widget. The dashboard window now has a dark Nocturne title bar instead of the Windows accent colour. Before publishing, the installer's payload check passed and the packaged program started. Check your download against SHA256SUMS.txt.\n\nAndroid stays on 0.4.6: a new APK needs the existing signing key, which only GitHub's build can use. The Windows publisher is unsigned, as in earlier releases.",
-    "published_at": "2026-12-24T23:20:30Z",
-    "html_url": "/downloads/v0.6.0/",
+    "tag_name": "v0.7.0",
+    "name": "aureon.defender 0.7.0",
+    "body": "aureon.defender 0.7.0 for Windows: the hardware organism. Nine organs built from the Aureon research books (Volume III and Project 74): boot chambers and firmware generations, a treaty for every USB port and role, an audit of what was plugged in while the PC slept, hardware pain ranked by persistence, silent currents and router changes on every adapter, a witness council, an ordered story with gaps marked, hardware weather, and the HADES lab that checks each organ against a naive baseline on synthetic cases. They are on Devices › Organism and run in the 24/7 engine. They only read: nothing is blocked, and a missing reading shows as fog.\n\nThese downloads are served from this website while GitHub Actions can't run on the project's account. They were built from shep95/aureon.defender (commit b3ea3f4) with the same steps as windows/build.ps1 and windows/setup/build.ps1: Windows Python 3.12.10 with Tcl/Tk 8.6.15, PyInstaller 6.22.3, and an installer compiled against the .NET Framework 4.5 reference libraries. Before publishing, the installer's payload check passed, the organ tests passed under Windows Python, and the packaged program ran its lab (6 of 6 organs accepted). Check your download against SHA256SUMS.txt.\n\nAndroid stays on 0.4.6: a new APK needs the existing signing key, which only GitHub's build can use. The Windows publisher is unsigned, as in earlier releases.",
+    "published_at": "2026-12-25T00:25:00Z",
+    "html_url": "/downloads/v0.7.0/",
     "draft": false,
     "prerelease": false,
     "assets": [
       {
-        "name": "aureon-defender-windows-x64-setup-0.6.0.exe",
-        "size": 26591232,
-        "browser_download_url": "/downloads/v0.6.0/aureon-defender-windows-x64-setup-0.6.0.exe"
+        "name": "aureon-defender-windows-x64-setup-0.7.0.exe",
+        "size": 26669056,
+        "browser_download_url": "/downloads/v0.7.0/aureon-defender-windows-x64-setup-0.7.0.exe"
       },
       {
-        "name": "aureon-defender-windows-x64-0.6.0.zip",
-        "size": 26418940,
-        "browser_download_url": "/downloads/v0.6.0/aureon-defender-windows-x64-0.6.0.zip"
+        "name": "aureon-defender-windows-x64-0.7.0.zip",
+        "size": 26496508,
+        "browser_download_url": "/downloads/v0.7.0/aureon-defender-windows-x64-0.7.0.zip"
       },
       {
         "name": "SHA256SUMS.txt",
         "size": 214,
-        "browser_download_url": "/downloads/v0.6.0/SHA256SUMS.txt"
+        "browser_download_url": "/downloads/v0.7.0/SHA256SUMS.txt"
       }
     ]
   }
