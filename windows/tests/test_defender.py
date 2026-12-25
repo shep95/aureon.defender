@@ -530,3 +530,22 @@ class DashboardFrame(unittest.TestCase):
             def DwmSetWindowAttribute(self, *a):
                 return -2147024809                                    # E_INVALIDARG on Windows 10
         self.assertEqual(agent.tint_frame(1, Dwm()), 0)
+
+    def test_agent_keeps_tinting_windows_opened_elsewhere(self):
+        """The Start-menu shortcut's `open` process exits at once, so the agent tints whatever dashboard appears, and
+        again when Edge repaints on activation (foreground change)."""
+        from aureon_defender import agent
+        frames = iter([[], [], [7], [7], [7], [7, 9], [7, 9]])
+        fg = iter([1, 1, 1, 1, 7, 7, 7])
+        clock = iter([0, 0.5, 1, 1.5, 2, 2.5, 3])
+        tinted = []
+        with mock.patch.object(agent.time, "monotonic", lambda: next(clock)):
+            agent.keep_dashboard_frames(windows=lambda: next(frames), foreground=lambda: next(fg), tint=tinted.append,
+                                        sleep=lambda s: None, loops=7)
+        self.assertEqual(tinted, [7, 7, 7, 9])          # appeared; foreground changed; a second window appeared
+
+    def test_frame_keeper_survives_errors(self):
+        from aureon_defender import agent
+        def boom():
+            raise OSError("EnumWindows failed")
+        agent.keep_dashboard_frames(windows=boom, foreground=lambda: 0, tint=lambda h: None, sleep=lambda s: None, loops=3)

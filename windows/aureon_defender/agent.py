@@ -1207,6 +1207,34 @@ def tint_dashboard(seconds=30, every=0.5):
         time.sleep(every)
 
 
+def keep_dashboard_frames(windows=None, foreground=None, tint=None, sleep=time.sleep, every=0.5, refresh=3.0, loops=None):
+    """Runs for the agent's whole life. The dashboard can be opened by a short-lived `aureon.defender open` (Start menu,
+    desktop shortcut) that exits before the window appears, and Edge redraws its frame in the accent colour when the
+    window is activated or the page reloads. So the long-lived agent watches: whenever a dashboard window appears or
+    the foreground window changes it tints again, and every few seconds anyway."""
+    if windows is None:
+        windows = dashboard_windows
+    if foreground is None:
+        foreground = lambda: ctypes.windll.user32.GetForegroundWindow()
+    if tint is None:
+        tint = tint_frame
+    last, last_t, n = None, 0.0, 0
+    while loops is None or n < loops:
+        n += 1
+        try:
+            wins = windows()
+            key = (tuple(sorted(wins)), foreground())
+            now = time.monotonic()
+            if wins and (key != last or now - last_t >= refresh):
+                for hwnd in wins:
+                    tint(hwnd)
+                last_t = now
+            last = key
+        except Exception:
+            pass                      # never let the frame painter take the agent down
+        sleep(every)
+
+
 def open_dashboard(info=None):
     url = dashboard_url(info)
     edge = [Path(os.environ.get(v, "")) / "Microsoft/Edge/Application/msedge.exe" for v in ("PROGRAMFILES(X86)", "PROGRAMFILES")]
@@ -1334,6 +1362,8 @@ def run_agent(with_widget=True, open_ui=False, portable=False, engine_thread=Non
     threading.Thread(target=engine_watch, args=(api,), name="aureon-pulse", daemon=True).start()
     threading.Thread(target=phone_watch, args=(api,), daemon=True).start()
     threading.Thread(target=memory_watch, args=(api,), name="aureon-memory", daemon=True).start()
+    if os.name == "nt":
+        threading.Thread(target=keep_dashboard_frames, name="dashboard-frames", daemon=True).start()
     if api.lan_info()["enabled"]:
         api.lan, why = start_phone_link()
         if why:

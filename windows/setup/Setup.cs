@@ -8,8 +8,8 @@ using System.Drawing;
 using System.Windows.Forms;
 using System.Threading.Tasks;
 [assembly: AssemblyTitle("aureon.defender Setup")]
-[assembly: AssemblyVersion("0.7.0.0")]
-[assembly: AssemblyFileVersion("0.7.0.0")]
+[assembly: AssemblyVersion("0.7.1.0")]
+[assembly: AssemblyFileVersion("0.7.1.0")]
 internal static class Setup {
     // Filled by the build from the exact published ZIP.
     const string PayloadDigest="__PAYLOAD_SHA256__";

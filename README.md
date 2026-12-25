@@ -19,6 +19,10 @@ The 0.7.0 Windows files are served from the website (`docs/downloads/v0.7.0/`) b
 
 Only assets actually attached to the release are downloadable builds. Mac/Linux packages are previews, not ports of the full Windows security engine. iOS web installation is **not** a native IPA or a 24/7 system antivirus.
 
+## What is new in 0.7.1
+
+- **Dark title bar, however you open Aureon**: the Start-menu and desktop shortcuts open the dashboard from a short-lived process that exited before it could paint the title bar, so Windows drew it in the accent blue. The always-running agent now paints every dashboard window dark when it appears, and again whenever Edge redraws its frame.
+
 ## What is new in 0.7.0: the hardware organism
 
 Nine hardware organs, built from the Aureon research books (Volume III and Project 74). The plan, the theories behind each organ and their workflows are in [`windows/HARDWARE_ORGANISM.md`](windows/HARDWARE_ORGANISM.md). They live on the new **Devices › Organism** page and run in the 24/7 engine. They only read, and a missing reading shows as fog.
