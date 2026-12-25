@@ -275,6 +275,9 @@ def engine_watch(api, interval=15):
         time.sleep(interval)
 
 
+ORGAN_ROLES = ("all", "storage", "keyboard", "pointer", "network", "camera", "audio", "serial", "smartcard", "biometric", "debug", "power")
+
+
 def inbox(req):
     box = data_dir() / "inbox"
     box.mkdir(exist_ok=True)
@@ -903,6 +906,24 @@ class Api:
                 top = m.top()
             return 200, {"ok": True, "drain_24h": top, "silent": drain.silent(), "listening": drain.listeners(),
                          "method": "CPU time per program (battery proxy); screen, radios and GPU are not attributed."}
+        if path == "/api/organs":
+            action = body.get("action")
+            if action not in ("approve", "revoke", "approve_firmware", "lab"):
+                return 400, {"error": "unknown hardware organism action"}
+            role = body.get("role", "all")
+            if action == "approve" and role not in ORGAN_ROLES:
+                return 400, {"error": "choose a role to approve"}
+            minutes = body.get("minutes")
+            if minutes is not None and (type(minutes) is not int or not 1 <= minutes <= 1440):
+                return 400, {"error": "a trial lasts 1 to 1440 minutes"}
+            req = {"type": "organs", "action": action, "device": str(body.get("device", ""))[:200], "role": role, "minutes": minutes}
+            alive, _ = engine_alive()
+            if not alive:
+                return 409, {"error": "the protection engine isn't running, so the hardware organism can't take changes right now."}
+            inbox(req)
+            msg = {"approve": "Approved. It applies within a few seconds.", "revoke": "Revoked: that device is back under observation.",
+                   "approve_firmware": "The current boot chain is now the approved generation.", "lab": "The hardware lab is running its trials."}[action]
+            return 200, {"ok": True, "message": msg}
         if path == "/api/radar":
             alive, _ = engine_alive()
             if alive:

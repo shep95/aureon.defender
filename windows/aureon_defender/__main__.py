@@ -56,6 +56,8 @@ def main(argv=None):
     ct = sub.add_parser("controls"); ct.add_argument("action", choices=["telemetry-close", "telemetry-open", "usb-block", "usb-allow", "wifi-on", "wifi-off"])
     hd = sub.add_parser("harden"); hd.add_argument("--apply", action="store_true"); hd.add_argument("--undo", action="store_true")
     hw = sub.add_parser("hardware"); hw.add_argument("--report", action="store_true")
+    og = sub.add_parser("organs", help="the hardware organism: weather, pain, boot chambers, port treaties, currents, the lab")
+    og.add_argument("--lab", action="store_true", help="run the synthetic paired trials now"); og.add_argument("--json", action="store_true")
     me = sub.add_parser("memory", help="silent memory: status, fold now, versions, put a file back, duplicates")
     me.add_argument("action", choices=["status", "now", "versions", "restore", "dupes"]); me.add_argument("path", nargs="?")
     me.add_argument("--version", type=int, default=1, help="1 = newest held, 2 = the one before, ..."); me.add_argument("--out")
@@ -202,6 +204,35 @@ def main(argv=None):
         print(out)
         if args.report:
             os.startfile(str(out))
+        return 0
+    if cmd == "organs":
+        if args.lab:
+            from .organs.hades import run_all
+            res = run_all()
+            if args.json:
+                print(json.dumps(res, indent=2))
+            else:
+                for t in res["trials"]:
+                    print(f"{t['organ']:<11} {t['verdict']:<7} baseline {t['baseline_mean']:>5}  candidate {t['candidate_mean']:>5}  "
+                          f"gain {t['mean_gain']:>5} (worst window {t['min_gain']})  {t['what']}")
+                print(f"{res['accepted']}/{res['total']} accepted. {res['note']}.")
+            return 0 if res["accepted"] == res["total"] else 1
+        from .core import data_dir, load_json
+        o = (load_json(data_dir() / "status.json", {}) or {}).get("organs")
+        if not o:
+            print("the protection engine hasn't reported the hardware organism yet (it starts with the engine).")
+            return 1
+        if args.json:
+            print(json.dumps(o, indent=2, default=str))
+            return 0
+        print("weather: " + o.get("overall", "?") + "  " + "  ".join(f"{k}={v['sky']}" for k, v in o.get("weather", {}).items()))
+        for p in o.get("pain", [])[:5]:
+            print(f"pain     {p['severity']:<6} {p['what']}  -> {p['advice']}")
+        for c in o.get("chambers", []):
+            print(f"chamber  {c['status']:<7} {c['name']}: {c['value']}")
+        for t in o.get("treaties", [])[:15]:
+            print(f"treaty   {t['status']:<8} {t.get('name') or t['key']}  roles {','.join(t['roles']) or 'power'}"
+                  + (f"  not approved: {','.join(t['outside'])}" if t.get("outside") else ""))
         return 0
     if cmd == "controls":
         from . import controls as c

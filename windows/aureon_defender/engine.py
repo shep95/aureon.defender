@@ -116,6 +116,11 @@ class Engine:
             ("netguard", 60, self.t_netguard, "network_guard"),
             ("link", 60, self.t_link, None),
             ("node", 60, self.t_node, None),
+            ("organs_fast", 3, self.t_organs_fast, "hardware_organs"),
+            ("organs", 60, self.t_organs, "hardware_organs"),
+            ("organs_deep", 1800, self.t_organs_deep, "hardware_organs"),
+            ("firmware", 6 * 3600, self.t_firmware, "hardware_organs"),
+            ("organs_lab", 24 * 3600, self.t_organs_lab, "hardware_organs"),
         ]
         self.next = {name: 0 for name, *_ in self.tasks}
         self.errors = {}                 # module name -> last error text (shown in the dashboard)
@@ -804,6 +809,54 @@ class Engine:
         (data_dir() / "report.md").write_text(f"# Aureon daily report\n\n{text}\n", encoding="utf-8")
         self.j.add("info", "report", "Daily security report ready", text[:400])
 
+    # ------------------------------------------------------------------ the hardware organism (organs/, 0.7.0)
+    def _body(self):
+        if os.name != "nt" and not getattr(self, "_organ_readers", None):
+            return None                          # the organs read Windows' registry, WMI and event logs
+        if getattr(self, "body", None) is None:
+            from .organs import Body
+            self.body = Body(readers=getattr(self, "_organ_readers", None))
+        return self.body
+
+    def _organ_run(self, fn, publish=True):
+        body = self._body()
+        if body is None:
+            return {"_module_status": "unavailable"}
+        for e in getattr(body, fn)():
+            if e["severity"] != "info" or e.get("organ") in ("firmware", "dormouse"):
+                self.emit({k: v for k, v in e.items() if k != "at"})
+        if publish or time.time() - getattr(self, "_organ_published", 0) > 30:
+            self._organ_published = time.time()
+            self.state["organs"] = body.summary()
+            for inc in self.state["organs"].get("incidents", []):
+                if inc["severity"] in ("medium", "high"):
+                    self.alert_once(f"organ-incident:{inc['subject']}:{int(inc['first'])}", {
+                        "severity": inc["severity"], "kind": "organ", "title": f"Hardware incident: {len(inc['sources'])} independent signs agree",
+                        "detail": f"{inc['subject']} · " + " · ".join(inc["titles"][:3]), "subject": inc["subject"]})
+        return None
+
+    def t_organs_fast(self):
+        return self._organ_run("fast", publish=False)
+
+    def t_organs(self):
+        return self._organ_run("minute")
+
+    def t_organs_deep(self):
+        return self._organ_run("deep")
+
+    def t_firmware(self):
+        return self._organ_run("check_firmware")
+
+    def t_organs_lab(self):
+        body = self._body()
+        if body is None:
+            return {"_module_status": "unavailable"}
+        lab = body.lab()
+        if lab["accepted"] < lab["total"]:
+            self.j.add("low", "organ", "hardware lab: an organ failed its synthetic trial",
+                       ", ".join(t["organ"] for t in lab["trials"] if t["verdict"] != "accept"))
+        self.state["organs"] = body.summary()
+
     def t_inbox(self):
         box = data_dir() / "inbox"
         box.mkdir(exist_ok=True)
@@ -837,6 +890,13 @@ class Engine:
                 self.next["devices"] = 0
             elif kind == "leaks":
                 self.next["leaks"] = 0
+            elif kind == "organs" and isinstance(req.get("action"), str):
+                body = self._body()
+                if body is not None:
+                    ok = body.request(req)          # approve only works for a device plugged in now (see organs/treaty.py)
+                    self.j.add("info", "organ", f"hardware organism: {req['action']} {'done' if ok else 'refused'}",
+                               str(req.get("device", ""))[:120])
+                    self.state["organs"] = body.summary()
             elif kind == "reload":
                 old = self.s.get("watch_folders")
                 self.s = self.settings_store.load()
@@ -1069,7 +1129,8 @@ class Engine:
         return snap
 
     SLOW = {"wifi", "persistence", "defender", "posture", "feeds", "report", "vitals", "radar", "devices", "defender_relay", "sentry", "assets",
-            "leaks", "hosts", "backups", "trash", "device_traces", "drain", "drivers", "full_scan", "netguard", "link", "node"}
+            "leaks", "hosts", "backups", "trash", "device_traces", "drain", "drivers", "full_scan", "netguard", "link", "node",
+            "organs", "organs_deep", "firmware", "organs_lab"}
 
     def run_once(self, which="all", gen=None):
         now = time.time()

@@ -6,7 +6,7 @@ import time
 import uuid
 from pathlib import Path
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 APP = "aureon.defender"
 
 
@@ -55,6 +55,7 @@ DEFAULTS = {
     "memory": True,                     # silent memory: deduplicated versions of documents, desktop, pictures (fold-memory)
     "memory_cap_percent": 15,           # never more than this share of the free disk
     "memory_max_gb": 50,
+    "hardware_organs": True,            # the hardware organism: boot chambers, port treaties, sleep audit, hardware pain, silent currents
     "driver_audit": True,               # flag registered drivers that match LOLDrivers / known-bad hashes (reported, never removed)          # cadence and sweep size follow this machine's measured capacity
     "auto_wipe_confirmed": True,        # confirmed malware (known hash / Defender / ClamAV) is deleted at once, no undo
     "silent_mode": True,                # notify only when something was blocked or deleted, with the reason

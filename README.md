@@ -19,6 +19,35 @@ The 0.6.0 Windows files are served from the website (`docs/downloads/v0.6.0/`) b
 
 Only assets actually attached to the release are downloadable builds. Mac/Linux packages are previews, not ports of the full Windows security engine. iOS web installation is **not** a native IPA or a 24/7 system antivirus.
 
+## What is new in 0.7.0: the hardware organism
+
+Nine hardware organs, built from the Aureon research books (Volume III and Project 74). The plan, the theories behind each organ and their workflows are in [`windows/HARDWARE_ORGANISM.md`](windows/HARDWARE_ORGANISM.md). They live on the new **Devices › Organism** page and run in the 24/7 engine. They only read, and a missing reading shows as fog.
+
+- **Boot chambers**: the organ reads the firmware mode, system firmware, Secure Boot, TPM, memory integrity and every capsule firmware component. It compares them with the approved generation:
+  - a rollback is high;
+  - a version that can't be compared is never guessed;
+  - an unknown component is flagged;
+  - slow start-ups are noted.
+- **Port treaties**: every USB device gets an agreement, role by role:
+  - It recognises devices that later claim to be something else, such as a drive that is now also a keyboard.
+  - It warns about chargers or cables that offer data.
+  - It flags two different device models sharing a serial number, and twins without a serial.
+  - You can approve one role at a time, start a 30-minute trial or revoke.
+- **Sleep audit**: anything plugged in while the PC was asleep or off is reported. Devices that can type or reach the network need approval again.
+- **Hardware pain**: disk errors, file-system corruption, power loss, WHEA hardware errors, heat and wear are ranked by how persistent they are. A fast rise in temperature is forecast 5 minutes ahead.
+- **Silent currents**: the organ watches each adapter for:
+  - upload surges (one alert per surge);
+  - counter resets, which never look like surges;
+  - slow growth over three days;
+  - the busiest minute;
+  - a router answering from a different hardware address, which is high if the address flips back and forth.
+- **Witness council, story and weather**:
+  - Independent signs that agree become one incident.
+  - Events are ordered, and the order is marked uncertain where clocks can't tell.
+  - Unsampled time is marked.
+  - One forecast covers each domain.
+- **HADES lab**: each organ is checked against a naive baseline on 6 × 100 synthetic cases. It is accepted only if the mean gain is at least 5 points and no window falls below −3. All six organs pass. These are synthetic results, not real-world detection rates.
+
 ## What is new in 0.6.0
 
 - **Nocturne**: one look for the whole app, with the pond as the only wallpaper. The dashboard has five tabs (Home, Activity, Privacy, Devices, Vault) plus Settings, new icons and a 3D pond on Home.
